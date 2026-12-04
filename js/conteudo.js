@@ -49,7 +49,7 @@ window.CONTEUDO = {
   ],
 
   frases: [
-    { id: "frase-1", texto: "Bom dia, como você está?", resultado: "", observacoes: "" },
+    { id: "frase-1", texto: "Bom dia, o cabo de rede está conectado?", resultado: "", observacoes: "" },
     { id: "frase-2", texto: "Eu estudo Redes de Computadores.", resultado: "", observacoes: "" },
     { id: "frase-3", texto: "Preciso acessar a internet.", resultado: "", observacoes: "" },
     { id: "frase-4", texto: "O computador está lento.", resultado: "", observacoes: "" },
