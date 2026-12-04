@@ -2,7 +2,7 @@
   "use strict";
 
   var C = window.CONTEUDO || {};
-  var TOTAL = 34;
+  var TOTAL = 33;
   var VAZIO = "[ ]";
   var SENTIDO_IDS = ["baixo", "legal"];
 
@@ -167,14 +167,16 @@
     s.dataset.taxa = "1";
     var et = el("div", "etiqueta");
     et.appendChild(el("span", "", grupo.nome));
-    var pq = el("span", "campo");
-    pq.style.fontSize = "inherit";
-    pq.appendChild(el("span", "", "Pesquisado por: "));
-    pq.appendChild(valor(grupo.pesquisadoPor));
-    et.appendChild(pq);
+    if (limpo(grupo.pesquisadoPor)) {
+      var pq = el("span", "campo");
+      pq.style.fontSize = "inherit";
+      pq.appendChild(el("span", "", "Pesquisado por: "));
+      pq.appendChild(valor(grupo.pesquisadoPor));
+      et.appendChild(pq);
+    }
     s.appendChild(topo(p.titulo, n, et));
 
-    var corpo = el("div", "corpo");
+    var corpo = el("div", "corpo corpo-videos");
     var ht = midia("Hand Talk");
     var yt = midia("YouTube");
     var sala = midia("Sala de aula");
@@ -184,38 +186,29 @@
     corpo.appendChild(sala.fig);
 
     var y = p.youtube || {};
-    var fonte = el("div", "fonte");
-    fonte.appendChild(campo("Canal", y.canal));
-    var lk = el("div", "campo");
-    lk.appendChild(el("span", "rot", "Link: "));
-    lk.appendChild(linkOuTexto(y.link));
-    fonte.appendChild(lk);
-    yt.fig.appendChild(fonte);
-    [ht.fig, sala.fig].forEach(function (f) {
-      var esp = el("div", "fonte reserva");
-      esp.setAttribute("aria-hidden", "true");
-      f.appendChild(esp);
-    });
+    if (limpo(y.canal) || limpo(y.link)) {
+      var fonte = el("div", "fonte");
+      if (limpo(y.canal)) fonte.appendChild(campo("Canal", y.canal));
+      if (limpo(y.link)) {
+        var lk = el("div", "campo");
+        lk.appendChild(el("span", "rot", "Link: "));
+        lk.appendChild(linkOuTexto(y.link));
+        fonte.appendChild(lk);
+      }
+      yt.fig.appendChild(fonte);
+      [ht.fig, sala.fig].forEach(function (f) {
+        var esp = el("div", "fonte reserva");
+        esp.setAttribute("aria-hidden", "true");
+        f.appendChild(esp);
+      });
+    }
 
-    var notas = el("div", "notas notas-palavra");
-    notas.appendChild(el("h2", "", "Anotação do grupo"));
-    var nt = p.notas || {};
-    if (SENTIDO_IDS.indexOf(p.id) !== -1) notas.appendChild(campo("Sentido pesquisado", p.sentido));
-    notas.appendChild(campo("Formas diferentes (mesmo conceito)", nt.formasDiferentes));
-    notas.appendChild(campo("Configuração de mão", nt.configuracaoMao));
-    notas.appendChild(campo("Local de articulação", nt.localArticulacao));
-    notas.appendChild(campo("Movimento", nt.movimento));
-    notas.appendChild(campo("Orientação da palma", nt.orientacaoPalma));
-    notas.appendChild(campo("Expressão facial/corporal", nt.expressao));
-    notas.appendChild(campo("Adequação ao contexto", nt.adequacaoContexto));
-    notas.appendChild(campo("Sala de aula (como o professor ensinou)", nt.salaDeAula));
-    notas.appendChild(campo("Conclusão", nt.conclusao));
-    corpo.appendChild(notas);
     s.appendChild(corpo);
     s.appendChild(controles(s, true));
 
     var ytIframe = null;
     var ytSrc = "";
+    var nt = p.notas || {};
     s._iniciar = function () {
       montarVideo(s, ht.box, p.id + "-handtalk.mp4", "Vídeo Hand Talk: " + p.titulo);
       var idYt = limpo(y.id);
@@ -260,41 +253,13 @@
     var s = base("frase");
     s.dataset.taxa = "1";
     s.appendChild(topo(f.texto, n, el("div", "etiqueta", "Frase " + (i + 1)), "frase-titulo"));
-    var corpo = el("div", "corpo frase");
+    var corpo = el("div", "corpo frase-unica");
     var ht = midia("Hand Talk");
     corpo.appendChild(ht.fig);
-    var obs = el("div", "notas obs");
-    obs.appendChild(campo("Resultado no Hand Talk", f.resultado));
-    obs.appendChild(campo("Adequação ao contexto / Observações", f.observacoes));
-    corpo.appendChild(obs);
     s.appendChild(corpo);
     s.appendChild(controles(s, false));
     s._iniciar = function () {
       montarVideo(s, ht.box, f.id + "-handtalk.mp4", "Vídeo Hand Talk: " + f.texto);
-    };
-    return s;
-  }
-
-  function slideDemonstracao(n) {
-    var s = base("demonstracao");
-    s.dataset.taxa = "1";
-    s.appendChild(topo("Demonstração das funcionalidades do Hand Talk", n, null, "frase-titulo"));
-    var corpo = el("div", "corpo frase");
-    var dm = midia("Aplicativo Hand Talk");
-    corpo.appendChild(dm.fig);
-    var lista = el("div", "notas demo-lista");
-    lista.appendChild(el("h2", "", "Funcionalidades analisadas"));
-    var d = C.demonstracao || {};
-    lista.appendChild(campo("Navegação e localização das funções", d.navegacao));
-    lista.appendChild(campo("Clareza visual, legibilidade e interação", d.acessibilidadeVisual));
-    lista.appendChild(campo("Visualizar novamente (repetição)", d.repeticao));
-    lista.appendChild(campo("Controle da apresentação", d.controleApresentacao));
-    lista.appendChild(campo("Consulta de sinais", d.consultaSinais));
-    corpo.appendChild(lista);
-    s.appendChild(corpo);
-    s.appendChild(controles(s, false));
-    s._iniciar = function () {
-      montarVideo(s, dm.box, "demo-app.mp4", "Vídeo de demonstração das funcionalidades do Hand Talk", null, "(ou demonstração ao vivo no aplicativo)");
     };
     return s;
   }
@@ -419,7 +384,6 @@
     (C.frases || []).forEach(function (f, i) {
       registrar(slideFrase(f, i, n), f.texto, "Frases"); n++;
     });
-    registrar(slideDemonstracao(n), "Demonstração das funcionalidades", "Avaliação do aplicativo"); n++;
     registrar(slideAvaliacao(n), "Avaliação do aplicativo", "Avaliação do aplicativo"); n++;
     (C.melhorias || []).forEach(function (m, i) {
       registrar(slideMelhoria(m, i, n), "Melhoria " + (i + 1), "Melhorias"); n++;
@@ -484,8 +448,7 @@
     blocos.forEach(function (b) {
       var h = el("h3");
       if (b.grupo) {
-        h.appendChild(document.createTextNode(b.grupo.nome + " - Pesquisado por: "));
-        h.appendChild(valor(b.grupo.pesquisadoPor));
+        h.textContent = b.grupo.nome + (limpo(b.grupo.pesquisadoPor) ? " - " + b.grupo.pesquisadoPor : "");
       } else {
         h.textContent = b.secao;
       }

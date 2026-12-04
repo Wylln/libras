@@ -49,35 +49,31 @@ window.CONTEUDO = {
   ],
 
   frases: [
-    { id: "frase-1", texto: "Bom dia, o cabo de rede está conectado?", resultado: "", observacoes: "" },
-    { id: "frase-2", texto: "Eu estudo Redes de Computadores.", resultado: "", observacoes: "" },
-    { id: "frase-3", texto: "Preciso acessar a internet.", resultado: "", observacoes: "" },
-    { id: "frase-4", texto: "O computador está lento.", resultado: "", observacoes: "" },
-    { id: "frase-5", texto: "O técnico configurou a rede da escola.", resultado: "", observacoes: "" }
+    { id: "frase-1", texto: "Bom dia, o cabo de rede está conectado?" },
+    { id: "frase-2", texto: "Eu estudo Redes de Computadores." },
+    { id: "frase-3", texto: "Preciso acessar a internet." },
+    { id: "frase-4", texto: "O computador está lento." },
+    { id: "frase-5", texto: "O técnico configurou a rede da escola." }
   ],
-
-  /* Slide de demonstração das funcionalidades analisadas do Hand Talk (R9) */
-  demonstracao: {
-    navegacao: "",
-    acessibilidadeVisual: "",
-    repeticao: "",
-    controleApresentacao: "",
-    consultaSinais: ""
-  },
 
   /* Critérios com as descrições oficiais do PDF da atividade (R7) */
   avaliacao: [
-    { criterio: "Usabilidade", observar: "Facilidade de navegação e localização das funções.", nota: "", justificativa: "" },
-    { criterio: "Acessibilidade", observar: "Clareza visual, legibilidade e facilidade de interação.", nota: "", justificativa: "" },
-    { criterio: "Desempenho", observar: "Tempo de resposta, carregamento e estabilidade.", nota: "", justificativa: "" },
-    { criterio: "Qualidade da sinalização", observar: "Clareza dos movimentos, expressões faciais e execução dos sinais.", nota: "", justificativa: "" },
-    { criterio: "Adequação linguística", observar: "Correspondência entre o conteúdo pesquisado e a sinalização apresentada.", nota: "", justificativa: "" },
-    { criterio: "Recursos disponíveis", observar: "Possibilidade de visualizar novamente, controlar a apresentação e consultar sinais.", nota: "", justificativa: "" }
+    { criterio: "Usabilidade", observar: "Facilidade de navegação e localização das funções.", nota: "4", justificativa: "Boa, fácil de navegar e localizar as funções." },
+    { criterio: "Acessibilidade", observar: "Clareza visual, legibilidade e facilidade de interação.", nota: "4", justificativa: "Boa, fácil de entender e interagir." },
+    { criterio: "Desempenho", observar: "Tempo de resposta, carregamento e estabilidade.", nota: "", justificativa: "Aplicativo leve, com bom tempo de resposta." },
+    { criterio: "Qualidade da sinalização", observar: "Clareza dos movimentos, expressões faciais e execução dos sinais.", nota: "", justificativa: "Sinalização boa, mas alguns movimentos rápidos são difíceis de acompanhar." },
+    { criterio: "Adequação linguística", observar: "Correspondência entre o conteúdo pesquisado e a sinalização apresentada.", nota: "", justificativa: "Há muitas diferenças entre os sinais do aplicativo e como são ensinados no YouTube." },
+    { criterio: "Recursos disponíveis", observar: "Possibilidade de visualizar novamente, controlar a apresentação e consultar sinais.", nota: "", justificativa: "Possui limite de uso sem o plano pago, o que limita muito a usabilidade." }
   ],
 
   /* 3 oportunidades de melhoria com justificativa e solução viável (R8) */
   melhorias: [
-    { problema: "", justificativa: "", solucao: "", beneficio: "" },
+    {
+      problema: "Limite de uso sem o plano pago.",
+      justificativa: "Nos testes, o limite de uso na versão gratuita restringiu muito a usabilidade e a consulta contínua de sinais.",
+      solucao: "Ampliar o limite de uso gratuito ou oferecer acesso educacional para estudantes e uso básico.",
+      beneficio: "Melhor usabilidade e acesso contínuo para estudo e comunicação sem bloqueios frequentes."
+    },
     { problema: "", justificativa: "", solucao: "", beneficio: "" },
     { problema: "", justificativa: "", solucao: "", beneficio: "" }
   ],

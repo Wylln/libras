@@ -90,6 +90,9 @@ button[disabled] { opacity: .5; cursor: default; }
 
 /* palavra */
 .corpo { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.corpo.corpo-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.corpo.corpo-videos.tem-sala { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.corpo.frase-unica { grid-template-columns: minmax(0, 1fr); max-width: 1120px; width: 100%; margin: 0 auto; }
 .midia { margin: 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
 .midia[hidden] { display: none; }
 .midia figcaption { font-size: var(--fs-rotulo); font-weight: 700; color: var(--destaque); flex: none; }
@@ -172,7 +175,7 @@ body.estreito .capa .subtitulo { font-size: 22px; padding-left: 26px; }
 body.estreito .capa .campos { font-size: 20px; padding-left: 26px; }
 body.estreito .texto-grande { font-size: 24px; }
 body.estreito .notas-palavra .campo, body.estreito .demo-lista .campo { font-size: 18px; }
-body.estreito .corpo, body.estreito .corpo.frase, body.estreito .corpo.tem-sala { display: flex; flex-direction: column; }
+body.estreito .corpo, body.estreito .corpo.frase, body.estreito .corpo.tem-sala, body.estreito .corpo.corpo-videos, body.estreito .corpo.frase-unica { display: flex; flex-direction: column; }
 body.estreito .caixa-video { flex: none; aspect-ratio: 16 / 9; width: 100%; }
 body.estreito .corpo.tem-sala .notas { display: flex; max-height: none; }
 body.estreito .notas { overflow: visible; }
