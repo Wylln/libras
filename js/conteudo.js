@@ -4,7 +4,10 @@
  * Não mexa em "id" nem nos nomes dos campos.
  */
 window.CONTEUDO = {
-  capa: { integrantes: "", turma: "" },
+  capa: {
+    integrantes: "William Vilhena, Willian Costa, Mayron Amorim, Salomão Brito e Vinicius França",
+    turma: ""
+  },
 
   /* 5 categorias oficiais do PDF (4 sinais por integrante) */
   grupos: [
@@ -88,7 +91,7 @@ window.CONTEUDO = {
     }
   ],
 
-  conclusao: "",
+  conclusao: "A comparação dos 20 sinais e das 5 frases mostrou muitas diferenças entre a sinalização do Hand Talk e os vídeos do YouTube, evidenciando a variação linguística na Libras. Como recurso de acessibilidade, o aplicativo é leve, tem bom tempo de resposta e oferece boa usabilidade e clareza visual, embora alguns movimentos rápidos dificultem o acompanhamento e o limite de uso sem o plano pago restrinja a experiência. Assim, o app funciona bem como apoio inicial, podendo evoluir com controle de velocidade mais evidente, indicação de variações de sinais e maior acesso gratuito.",
 
   /* Além destas, os canais e links preenchidos em "palavras" entram automaticamente. */
   referencias: [
