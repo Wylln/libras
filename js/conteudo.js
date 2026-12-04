@@ -95,6 +95,9 @@ window.CONTEUDO = {
 
   /* Além destas, os canais e links preenchidos em "palavras" entram automaticamente. */
   referencias: [
-    { canal: "", link: "" }
+    { canal: "Hand Talk (aplicativo oficial)", link: "https://www.handtalk.me/br" },
+    { canal: "INES — Instituto Nacional de Educação de Surdos", link: "https://www.gov.br/ines" },
+    { canal: "Academia de Libras (YouTube)", link: "https://www.youtube.com/@AcademiadeLibras" },
+    { canal: "Canal Libras BR (YouTube)", link: "https://www.youtube.com/@canallibrasbr" }
   ]
 };
