@@ -1,6 +1,6 @@
-# Variação linguística em Libras: Hand Talk, YouTube e sala de aula
+# Análise linguística e tecnológica do aplicativo Hand Talk
 
-Apresentação em forma de site estático com 33 slides, pronta para o GitHub Pages. Não usa npm, build, framework nem arquivos externos.
+Apresentação em forma de site estático com 34 slides, pronta para o GitHub Pages. Não usa npm, build, framework nem arquivos externos.
 
 Estrutura: `index.html`, `css/style.css`, `js/app.js`, `js/conteudo.js` e a pasta `videos/`.
 
@@ -9,11 +9,12 @@ Estrutura: `index.html`, `css/style.css`, `js/app.js`, `js/conteudo.js` e a past
 **Textos.** Abra `js/conteudo.js` e escreva entre as aspas. Campo vazio (`""`) aparece como `[ ]` em cinza. Não altere os `id` nem os nomes dos campos.
 
 - `capa`: nomes do grupo e turma/professor.
-- `grupos`: o campo `pesquisadoPor` de cada integrante.
-- `palavras`: `notas` (mãos, movimento, expressão, sala de aula, conclusão), `sentido` (aparece só em baixo, legal, como e porque) e `youtube` (`canal`, `link`, `id`, `inicio`, `fim`).
-- `frases`: `observacoes`.
-- `avaliacao`: `nota` e `justificativa`.
-- `melhorias`: `problema`, `solucao`, `beneficio`.
+- `grupos`: o campo `pesquisadoPor` de cada integrante (5 categorias oficiais: Família, Adjetivos, Verbos, Calendário e Substantivos).
+- `palavras`: `notas` (formas diferentes para o mesmo conceito, 5 parâmetros da Libras — configuração de mão, local de articulação, movimento, orientação da palma e expressão facial/corporal —, adequação ao contexto, sala de aula e conclusão), `sentido` (aparece em `legal` e `baixo`) e `youtube` (`canal`, `link`, `id`, `inicio`, `fim`).
+- `frases`: `resultado` e `observacoes`.
+- `demonstracao`: observações das funcionalidades analisadas no Hand Talk (navegação, clareza visual/legibilidade, repetição, controle da apresentação e consulta de sinais).
+- `avaliacao`: `nota` (1 a 5) e `justificativa` com exemplos para os 6 critérios oficiais.
+- `melhorias`: `problema`, `justificativa`, `solucao` e `beneficio`.
 - `conclusao` e `referencias`. Os canais e links preenchidos em `palavras` também entram na lista de referências.
 
 **Vídeos.** Coloque os arquivos `.mp4` na pasta `videos/`, com o id da palavra (sem acento):
@@ -22,8 +23,9 @@ Estrutura: `index.html`, `css/style.css`, `js/app.js`, `js/conteudo.js` e a past
 - `videos/<id>-youtube.mp4`
 - `videos/<id>-sala.mp4` (opcional: o terceiro vídeo só aparece se o arquivo existir ou se o campo `salaDeAula` estiver preenchido)
 - Frases: `videos/frase-1-handtalk.mp4` até `videos/frase-5-handtalk.mp4`
+- Demonstração do aplicativo (opcional): `videos/demo-app.mp4`
 
-Ids das palavras: irma, pai, familia, prima, bonito, legal, baixo, inteligente, triste, trabalhar, gostar, amar, como, qual, onde, porque, semana, ferias, tambem, mas.
+Ids das palavras: irma, pai, familia, prima, bonito, legal, baixo, inteligente, trabalhar, gostar, amar, estudar, semana, hoje, amanha, ontem, computador, internet, celular, escola.
 
 Se um arquivo não existir, o slide mostra a caixa tracejada "Vídeo ainda não adicionado: nome-do-arquivo".
 

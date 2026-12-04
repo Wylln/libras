@@ -2,9 +2,9 @@
   "use strict";
 
   var C = window.CONTEUDO || {};
-  var TOTAL = 33;
+  var TOTAL = 34;
   var VAZIO = "[ ]";
-  var SENTIDO_IDS = ["baixo", "legal", "como", "porque"];
+  var SENTIDO_IDS = ["baixo", "legal"];
 
   /* ---------- utilidades ---------- */
   function el(tag, cls, texto) {
@@ -47,17 +47,17 @@
   }
 
   /* ---------- vídeos ---------- */
-  function marcarSemVideo(box, arquivo) {
+  function marcarSemVideo(box, arquivo, textoExtra) {
     box.textContent = "";
     box.classList.add("sem-video");
-    box.appendChild(el("div", "placeholder", "Vídeo ainda não adicionado: " + arquivo));
+    box.appendChild(el("div", "placeholder", "Vídeo ainda não adicionado: " + arquivo + (textoExtra ? " " + textoExtra : "")));
   }
   function aplicarVelocidade(slide, v) {
     var r = parseFloat(slide.dataset.taxa || "1");
     v.playbackRate = r;
     v.defaultPlaybackRate = r;
   }
-  function montarVideo(slide, box, arquivo, rotulo, aoTerminar) {
+  function montarVideo(slide, box, arquivo, rotulo, aoTerminar, textoExtra) {
     var v = document.createElement("video");
     v.controls = true;
     v.muted = true;
@@ -68,7 +68,7 @@
     v.preload = "metadata";
     v.setAttribute("aria-label", rotulo);
     v.addEventListener("error", function () {
-      marcarSemVideo(box, arquivo);
+      marcarSemVideo(box, arquivo, textoExtra);
       if (aoTerminar) aoTerminar(false);
     });
     v.addEventListener("loadedmetadata", function () {
@@ -144,7 +144,8 @@
 
   function slideCapa() {
     var s = base("capa");
-    s.appendChild(el("h1", "", "Variação linguística em Libras: Hand Talk, YouTube e sala de aula"));
+    s.appendChild(el("h1", "", "Análise linguística e tecnológica do aplicativo Hand Talk"));
+    s.appendChild(el("p", "subtitulo", "Variação linguística em Libras: Hand Talk, YouTube e sala de aula"));
     var c = el("div", "campos");
     var capa = C.capa || {};
     var d1 = el("div", "campo"); d1.appendChild(valor(capa.integrantes, "[nomes do grupo]"));
@@ -157,7 +158,7 @@
   function slideObjetivo(n) {
     var s = base("objetivo");
     s.appendChild(topo("Objetivo e método", n));
-    s.appendChild(el("p", "texto-grande", "Pesquisamos 20 sinais no Hand Talk, buscamos o mesmo sinal no YouTube, comparamos com o que o professor ensinou em sala e registramos diferenças nas mãos, no movimento e na expressão facial. Também avaliamos o aplicativo."));
+    s.appendChild(el("p", "texto-grande", "Investigar a utilização do Hand Talk como recurso de acessibilidade comunicacional, analisando 20 sinais em Libras (distribuídos entre família, adjetivos, verbos, calendário e substantivos) e 5 frases, comparando o aplicativo com o material de sala e vídeos do YouTube, avaliando funcionalidades e propondo 3 oportunidades de melhoria."));
     return s;
   }
 
@@ -196,13 +197,17 @@
       f.appendChild(esp);
     });
 
-    var notas = el("div", "notas");
+    var notas = el("div", "notas notas-palavra");
     notas.appendChild(el("h2", "", "Anotação do grupo"));
     var nt = p.notas || {};
     if (SENTIDO_IDS.indexOf(p.id) !== -1) notas.appendChild(campo("Sentido pesquisado", p.sentido));
-    notas.appendChild(campo("Mãos", nt.maos));
+    notas.appendChild(campo("Formas diferentes (mesmo conceito)", nt.formasDiferentes));
+    notas.appendChild(campo("Configuração de mão", nt.configuracaoMao));
+    notas.appendChild(campo("Local de articulação", nt.localArticulacao));
     notas.appendChild(campo("Movimento", nt.movimento));
-    notas.appendChild(campo("Expressão facial", nt.expressao));
+    notas.appendChild(campo("Orientação da palma", nt.orientacaoPalma));
+    notas.appendChild(campo("Expressão facial/corporal", nt.expressao));
+    notas.appendChild(campo("Adequação ao contexto", nt.adequacaoContexto));
     notas.appendChild(campo("Sala de aula (como o professor ensinou)", nt.salaDeAula));
     notas.appendChild(campo("Conclusão", nt.conclusao));
     corpo.appendChild(notas);
@@ -259,12 +264,37 @@
     var ht = midia("Hand Talk");
     corpo.appendChild(ht.fig);
     var obs = el("div", "notas obs");
-    obs.appendChild(campo("Observações", f.observacoes));
+    obs.appendChild(campo("Resultado no Hand Talk", f.resultado));
+    obs.appendChild(campo("Adequação ao contexto / Observações", f.observacoes));
     corpo.appendChild(obs);
     s.appendChild(corpo);
     s.appendChild(controles(s, false));
     s._iniciar = function () {
       montarVideo(s, ht.box, f.id + "-handtalk.mp4", "Vídeo Hand Talk: " + f.texto);
+    };
+    return s;
+  }
+
+  function slideDemonstracao(n) {
+    var s = base("demonstracao");
+    s.dataset.taxa = "1";
+    s.appendChild(topo("Demonstração das funcionalidades do Hand Talk", n, null, "frase-titulo"));
+    var corpo = el("div", "corpo frase");
+    var dm = midia("Aplicativo Hand Talk");
+    corpo.appendChild(dm.fig);
+    var lista = el("div", "notas demo-lista");
+    lista.appendChild(el("h2", "", "Funcionalidades analisadas"));
+    var d = C.demonstracao || {};
+    lista.appendChild(campo("Navegação e localização das funções", d.navegacao));
+    lista.appendChild(campo("Clareza visual, legibilidade e interação", d.acessibilidadeVisual));
+    lista.appendChild(campo("Visualizar novamente (repetição)", d.repeticao));
+    lista.appendChild(campo("Controle da apresentação", d.controleApresentacao));
+    lista.appendChild(campo("Consulta de sinais", d.consultaSinais));
+    corpo.appendChild(lista);
+    s.appendChild(corpo);
+    s.appendChild(controles(s, false));
+    s._iniciar = function () {
+      montarVideo(s, dm.box, "demo-app.mp4", "Vídeo de demonstração das funcionalidades do Hand Talk", null, "(ou demonstração ao vivo no aplicativo)");
     };
     return s;
   }
@@ -303,7 +333,12 @@
     var s = base("melhoria");
     s.appendChild(topo("Melhoria " + (i + 1), n));
     var bl = el("div", "blocos");
-    [["Problema observado", m.problema], ["Solução proposta", m.solucao], ["Benefício esperado", m.beneficio]].forEach(function (par) {
+    [
+      ["Problema observado", m.problema],
+      ["Justificativa (exemplos dos testes)", m.justificativa],
+      ["Solução proposta (viável)", m.solucao],
+      ["Benefício esperado", m.beneficio]
+    ].forEach(function (par) {
       var b = el("div", "bloco");
       b.appendChild(campo(par[0], par[1]));
       bl.appendChild(b);
@@ -317,7 +352,7 @@
     s.appendChild(topo("Conclusão", n));
     var cx = el("div", "caixa-conclusao");
     var txt = limpo(C.conclusao);
-    cx.appendChild(el("span", txt ? "" : "vazio", txt || "[O que o grupo concluiu sobre as diferenças e semelhanças entre as fontes]"));
+    cx.appendChild(el("span", txt ? "" : "vazio", txt || "[O que o grupo concluiu sobre as variações linguísticas, as funcionalidades do Hand Talk e a acessibilidade comunicacional]"));
     s.appendChild(cx);
     return s;
   }
@@ -384,6 +419,7 @@
     (C.frases || []).forEach(function (f, i) {
       registrar(slideFrase(f, i, n), f.texto, "Frases"); n++;
     });
+    registrar(slideDemonstracao(n), "Demonstração das funcionalidades", "Avaliação do aplicativo"); n++;
     registrar(slideAvaliacao(n), "Avaliação do aplicativo", "Avaliação do aplicativo"); n++;
     (C.melhorias || []).forEach(function (m, i) {
       registrar(slideMelhoria(m, i, n), "Melhoria " + (i + 1), "Melhorias"); n++;
