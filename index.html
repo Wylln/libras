@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variação linguística em Libras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="progresso" class="progresso" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="33" aria-valuenow="1"><div id="progresso-barra" class="progresso-barra"></div></div>
+
+  <div id="viewport" class="viewport">
+    <main id="palco" class="palco"></main>
+  </div>
+
+  <nav id="nav" class="nav" aria-label="Navegação dos slides">
+    <button type="button" id="btn-anterior" aria-label="Slide anterior">&larr; Anterior</button>
+    <button type="button" id="btn-sumario" aria-label="Abrir sumário" aria-haspopup="dialog">Sumário</button>
+    <button type="button" id="btn-tela-cheia" aria-label="Alternar tela cheia">Tela cheia</button>
+    <button type="button" id="btn-proximo" aria-label="Próximo slide">Próximo &rarr;</button>
+  </nav>
+
+  <div id="sumario" class="sumario" role="dialog" aria-modal="true" aria-labelledby="sumario-titulo" hidden>
+    <div class="sumario-caixa">
+      <div class="sumario-topo">
+        <h2 id="sumario-titulo">Sumário</h2>
+        <button type="button" id="btn-fechar-sumario" aria-label="Fechar sumário">Fechar</button>
+      </div>
+      <div id="sumario-lista"></div>
+    </div>
+  </div>
+
+  <p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
