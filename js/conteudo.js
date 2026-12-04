@@ -6,7 +6,7 @@
 window.CONTEUDO = {
   capa: {
     integrantes: "William Vilhena, Willian Costa, Mayron Amorim, Salomão Brito e Vinicius França",
-    turma: ""
+    turma: "Redes de Computadores — Profa. Erika Ramos Figueiredo"
   },
 
   /* 5 categorias oficiais do PDF (4 sinais por integrante) */
