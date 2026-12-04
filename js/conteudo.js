@@ -74,8 +74,18 @@ window.CONTEUDO = {
       solucao: "Ampliar o limite de uso gratuito ou oferecer acesso educacional para estudantes e uso básico.",
       beneficio: "Melhor usabilidade e acesso contínuo para estudo e comunicação sem bloqueios frequentes."
     },
-    { problema: "", justificativa: "", solucao: "", beneficio: "" },
-    { problema: "", justificativa: "", solucao: "", beneficio: "" }
+    {
+      problema: "Alguns movimentos rápidos são difíceis de acompanhar.",
+      justificativa: "Na análise dos sinais, a velocidade de execução em alguns movimentos dificultou a visualização clara do sinal.",
+      solucao: "Destacar melhor o controle de velocidade reduzida (ex.: 0,5x e 0,75x) e permitir repetição automática em velocidade mais lenta.",
+      beneficio: "Facilita o aprendizado e a compreensão dos parâmetros do sinal por iniciantes."
+    },
+    {
+      problema: "Diferenças frequentes entre os sinais do aplicativo e os ensinados no YouTube.",
+      justificativa: "Na comparação dos 20 sinais, houve muitas diferenças entre a execução do aplicativo e os vídeos do YouTube.",
+      solucao: "Exibir variações regionais/sinônimos do mesmo conceito ou indicar quando há mais de uma forma de sinalizar.",
+      beneficio: "Maior adequação linguística e menos confusão para quem compara o aplicativo com outras fontes."
+    }
   ],
 
   conclusao: "",
