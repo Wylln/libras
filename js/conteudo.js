@@ -60,10 +60,10 @@ window.CONTEUDO = {
   avaliacao: [
     { criterio: "Usabilidade", observar: "Facilidade de navegação e localização das funções.", nota: "4", justificativa: "Boa, fácil de navegar e localizar as funções." },
     { criterio: "Acessibilidade", observar: "Clareza visual, legibilidade e facilidade de interação.", nota: "4", justificativa: "Boa, fácil de entender e interagir." },
-    { criterio: "Desempenho", observar: "Tempo de resposta, carregamento e estabilidade.", nota: "", justificativa: "Aplicativo leve, com bom tempo de resposta." },
-    { criterio: "Qualidade da sinalização", observar: "Clareza dos movimentos, expressões faciais e execução dos sinais.", nota: "", justificativa: "Sinalização boa, mas alguns movimentos rápidos são difíceis de acompanhar." },
-    { criterio: "Adequação linguística", observar: "Correspondência entre o conteúdo pesquisado e a sinalização apresentada.", nota: "", justificativa: "Há muitas diferenças entre os sinais do aplicativo e como são ensinados no YouTube." },
-    { criterio: "Recursos disponíveis", observar: "Possibilidade de visualizar novamente, controlar a apresentação e consultar sinais.", nota: "", justificativa: "Possui limite de uso sem o plano pago, o que limita muito a usabilidade." }
+    { criterio: "Desempenho", observar: "Tempo de resposta, carregamento e estabilidade.", nota: "5", justificativa: "Aplicativo leve, com bom tempo de resposta." },
+    { criterio: "Qualidade da sinalização", observar: "Clareza dos movimentos, expressões faciais e execução dos sinais.", nota: "4", justificativa: "Sinalização boa, mas alguns movimentos rápidos são difíceis de acompanhar." },
+    { criterio: "Adequação linguística", observar: "Correspondência entre o conteúdo pesquisado e a sinalização apresentada.", nota: "3", justificativa: "Há muitas diferenças entre os sinais do aplicativo e como são ensinados no YouTube." },
+    { criterio: "Recursos disponíveis", observar: "Possibilidade de visualizar novamente, controlar a apresentação e consultar sinais.", nota: "2", justificativa: "Possui limite de uso sem o plano pago, o que limita muito a usabilidade." }
   ],
 
   /* 3 oportunidades de melhoria com justificativa e solução viável (R8) */
